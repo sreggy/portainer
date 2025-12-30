@@ -1,0 +1,27 @@
+version: "3.8"
+services:
+  o365:
+    image: registry.saruman:5000/my-o365
+
+    volumes:
+      - /aux/o365/config:/config
+      - /aux/o365/log:/log
+    networks:
+      backend:
+        aliases:
+          - o365
+#    deploy:
+#       placement:
+#         constraints:
+#           - node.labels.mem.high==true
+#           - node.labels.arch.amd==true
+#########
+#
+# NETWORKS
+#
+#########
+networks:
+  backend:
+    name: net_backend
+    external: true
+##   
